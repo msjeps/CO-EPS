@@ -1,4 +1,5 @@
-var CACHE='co-eps-v1-65';
+var CACHE_PREFIX='co-eps-';
+var CACHE=CACHE_PREFIX+'v1-66';
 /* Fichiers indispensables : si l'un d'eux ne se télécharge pas, l'installation échoue (l'ancienne version reste en place
    et le navigateur réessaiera) plutôt que d'installer une appli incomplète. Les cartes sont tolérées : la page vérifie et
    re-télécharge toute carte manquante, sinon elle affiche un bandeau. */
@@ -17,7 +18,7 @@ self.addEventListener('install',function(e){
   }).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);})); }).then(function(){ return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){return k.indexOf(CACHE_PREFIX)===0 && k!==CACHE;}).map(function(k){return caches.delete(k);})); }).then(function(){ return self.clients.claim(); }));
 });
 /* Pages et données (html, json) : copie en cache servie tout de suite + mise à jour réseau en arrière-plan
    (la version à jour s'affiche à l'ouverture suivante).
